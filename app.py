@@ -31,3 +31,22 @@ class MNISTValidationData(MNISTData):
         super().__init__()
         self.set_dataset(torchvision.datasets.KMNIST(root=".", download=True, train=False, transform=self.transforms))
 
+class AcitavedLinear(torch.nn.Seqeuntial):
+    def __init__(self, input_dimension, output_dimension):
+        super().__init__(
+            torch.nn.Linear(input_dimension, output_dimension),
+            torch.nn.SiLU()
+        )
+
+class MNISTModel(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        dim = 32
+        self.stream = torch.nn.Sequential(
+            ActivatedLinear(28 ** 2, dim),
+            ActivatedLinear(dim, dim),
+            ActivatedLinear(dim, dim),
+            torch.nn.Linear(dim, 10)
+        )
+    def forward(self, x):
+        return self.stream(x)
