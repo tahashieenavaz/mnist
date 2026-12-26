@@ -7,12 +7,14 @@ def main():
     epochs = 20
     lr = 1e-4
     weight_decay = lr / 10
+    verbose = True
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     train = MNISTTrainData()
     validation = MNISTValidationData()
 
     model = MNISTModel()
+    model = model.to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
 
     for epoch in range(epochs):
@@ -30,7 +32,12 @@ def main():
             epoch_loss += loss.item()
 
         epoch_loss /= len(train.dataloader)
-        print(f"epoch {epoch + 1}, loss: {epoch_loss}")
+
+        if verbose:
+            print(f"epoch {epoch + 1}, loss: {epoch_loss}")
+    
+    print(f"final test accuracy: {eval(model)}")
+
 
 class Data:
     def __init__(self):
@@ -75,8 +82,5 @@ class MNISTModel(torch.nn.Module):
     def forward(self, x):
         return self.stream(x)
 
-model = LinearMNISTModel()
-model = model.to(device)
-optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-5)
 
 
