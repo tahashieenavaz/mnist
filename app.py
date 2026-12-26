@@ -3,6 +3,11 @@ import numpy
 import pandas
 import torchvision
 
+def main():
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    train = MNISTTrainData()
+    validation = MNISTValidationData()
+
 class Data:
     def __init__(self):
         self.dataset = None
@@ -25,3 +30,4 @@ class MNISTValidationData(MNISTData):
     def __init__(self):
         super().__init__()
         self.set_dataset(torchvision.datasets.KMNIST(root=".", download=True, train=False, transform=self.transforms))
+
